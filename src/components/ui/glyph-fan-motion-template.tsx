@@ -225,30 +225,30 @@ export default function GlyphFanMotionTemplate({
       { k: "img", src: "icon-arrow.webp", h: 1.15, dy: -0.05 },
       { k: "img", src: "icon-globe.webp", h: 2.3, dy: 0.05 },
       { k: "svg", id: "aster", h: 0.55, dy: 0.85 },
-      { k: "w", s: "Crafting", t: "g" },
+      { k: "w", s: "Building", t: "g" },
       { k: "stk", w: 4.4, items: [{ s: "precise", c: ORANGE, x: 0, y: -0.52, r: -5 }, { s: "and playful", c: VIOLET, x: 0.55, y: 0.32, r: 7 }] },
-      { k: "w", s: "interface", t: "g" },
+      { k: "w", s: "web", t: "g" },
       { k: "w", s: "experiences.", t: "w" },
       { k: "img", src: "icon-eyes.webp", h: 1.1 },
       { k: "w", s: name, t: "w" },
       { k: "w", s: "is a", t: "g" },
-      { k: "stk", w: 4.0, items: [{ s: "full-stack", c: PINK, x: 0.1, y: 0.05, r: -8 }] },
+      { k: "stk", w: 4.0, items: [{ s: "hands-on", c: PINK, x: 0.1, y: 0.05, r: -8 }] },
       { k: "img", src: "icon-blobs.webp", h: 0.95 },
-      { k: "stk", w: 2.9, items: [{ s: "curious", c: SKY, x: 0, y: -0.55, r: 6 }] },
+      { k: "stk", w: 2.9, items: [{ s: "full-stack", c: SKY, x: 0, y: -0.55, r: 6 }] },
       { k: "w", s: "developer", t: "w" },
       { k: "w", s: "who builds", t: "g" },
       { k: "w", s: "tools", t: "w" },
       { k: "img", src: "icon-smiley.webp", h: 0.62, dy: 0.08 },
       { k: "w", s: "for the web", t: "w" },
       { k: "float", src: "icon-pill.webp", h: 0.9, x: -1.5, y: 1.15 },
-      { k: "w", s: "that bring", t: "g" },
+      { k: "w", s: "that put", t: "g" },
       { k: "w", s: "AI,", t: "w" },
-      { k: "w", s: "cloud,", t: "w" },
+      { k: "w", s: "cloud services,", t: "w" },
       { k: "w", s: "and", t: "g" },
       { k: "img", src: "icon-head.webp", h: 1.25 },
-      { k: "w", s: "ideas", t: "w" },
+      { k: "w", s: "automation", t: "w" },
       { k: "float", src: "icon-spark.webp", h: 0.85, x: 0.3, y: -1.35 },
-      { k: "w", s: "to life", t: "g" },
+      { k: "w", s: "to work", t: "g" },
       { k: "w", s: "through", t: "g" },
       { k: "w", s: "code,", t: "w" },
       { k: "float", src: "icon-ring.webp", h: 0.7, x: -0.6, y: 1.2 },
@@ -627,8 +627,8 @@ export default function GlyphFanMotionTemplate({
               <i />
             </a>
             <div className="gf-links">
-              {["Home", "Work", "Process", "Components", "Notes", "Contact"].map((l, i) => (
-                <a key={l} data-n={i + 1} href={l === "Contact" ? contact : l === "Home" ? "#gf-top" : l === "Notes" ? "#gf-notes" : "#gf-work"} className={i === 0 ? "gf-cur" : ""}>
+              {["Home", "Work", "Process", "Skills", "About", "Contact"].map((l, i) => (
+                <a key={l} data-n={i + 1} href={l === "Contact" ? contact : l === "Home" ? "#gf-top" : l === "Work" ? "#portfolio-projects" : l === "Skills" ? "#portfolio-skills" : l === "About" ? "#portfolio-details" : "#gf-work"} className={i === 0 ? "gf-cur" : ""}>
                   {l}
                 </a>
               ))}
@@ -673,12 +673,12 @@ export default function GlyphFanMotionTemplate({
           <div className="gf-h2wrap">
             <h2 className="gf-h2">
               <span className="gf-l">
-                <span className="gf-g" style={D(0)}>From</span> <span style={D(1)}>sketch</span>{" "}
+                <span className="gf-g" style={D(0)}>From</span> <span style={D(1)}>idea</span>{" "}
                 <span className="gf-chip" style={D(2)} aria-hidden="true">
                   <span className="gf-sky" />
                   <img src={base + "device.webp"} alt="" width={715} height={986} />
                 </span>{" "}
-                <span className="gf-g" style={D(3)}>to</span> <span style={D(4)}>component</span>
+                <span className="gf-g" style={D(3)}>to</span> <span style={D(4)}>app</span>
               </span>
               <span className="gf-l">
                 <span style={D(5)}>shipped</span> <span className="gf-g" style={D(6)}>through</span> <span style={D(7)}>real code</span>
@@ -687,7 +687,7 @@ export default function GlyphFanMotionTemplate({
             <p className="gf-sub" style={D(8)}>
               {name} is a final-year computer science student in Namakkal building full-stack apps, AI tools, and cloud projects.
             </p>
-            <a className="gf-pill gf-cta" href="#gf-notes" style={D(9)}>
+            <a className="gf-pill gf-cta" href="#portfolio-projects" style={D(9)}>
               View all work <b aria-hidden="true">→</b>
             </a>
           </div>
@@ -706,7 +706,7 @@ export default function GlyphFanMotionTemplate({
               <span className="gf-g2">Not just</span> <span>mockups</span>
             </p>
             <p className="gf-st2">
-              <span className="gf-g2">Real</span> <span>components</span> <span className="gf-g2">that</span> <span>run</span>
+              <span className="gf-g2">Real</span> <span>apps</span> <span className="gf-g2">that</span> <span>run</span>
             </p>
           </div>
           <div className="gf-blackout" />
