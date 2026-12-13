@@ -33,7 +33,16 @@ export function usePortfolioMotion(ref: RefObject<HTMLElement>) {
         return clamp((viewport * .78 - rect.top) / Math.max(rect.height, 1))
       })
       let current = -1
-      for (let i = 0; i < marks.length; i++) if (marks[i] <= anchor) current = i
+      let closest = -Infinity
+      for (let i = 0; i < marks.length; i++) {
+        const mark = marks[i]
+        if (mark > anchor) continue
+        const isRequested = destinations[i].link.hash === window.location.hash
+        if (mark > closest + 1 || (isRequested && Math.abs(mark - closest) <= 1)) {
+          current = i
+          closest = mark
+        }
+      }
       if (current !== selected) {
         destinations.forEach(({ link }, i) => {
           if (i === current) link.setAttribute("aria-current", "location")

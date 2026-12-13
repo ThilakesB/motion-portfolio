@@ -39,8 +39,8 @@ export default function PortfolioDetails() {
         <div className="pd-motion-nav">
           <nav className="pd-jumps" aria-label="Portfolio sections">
             <a href="#portfolio-projects">Projects</a><a href="#portfolio-experience">Experience</a>
-            <a href="#portfolio-education">Education</a><a href="#portfolio-skills">Skills</a>
-            <a href="#portfolio-events">Events</a><a href="#portfolio-photos">Photos</a><a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
+            <a href="#portfolio-education">Education</a><a href="#portfolio-events">Events</a>
+            <a href="#portfolio-photos">Photos</a><a href="#portfolio-skills">Skills</a><a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
           </nav>
           <div className="pd-readline" aria-hidden="true"><span /></div>
         </div>
