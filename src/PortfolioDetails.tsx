@@ -1,5 +1,6 @@
 import { CREDENTIALS, EDUCATION, EVENTS, EXPERIENCE, PROFILE_LINKS, PROJECTS, RESUME_URL, SKILLS } from "./portfolio-data"
 import type { PortfolioEntry } from "./portfolio-data"
+import { MEDIA, PHOTOS, PORTRAIT } from "./portfolio-photos"
 import "./portfolio-details.css"
 
 function EntryList({ entries }: { entries: PortfolioEntry[] }) {
@@ -34,7 +35,7 @@ export default function PortfolioDetails() {
         <nav className="pd-jumps" aria-label="Portfolio sections">
           <a href="#portfolio-projects">Projects</a><a href="#portfolio-experience">Experience</a>
           <a href="#portfolio-education">Education</a><a href="#portfolio-skills">Skills</a>
-          <a href="#portfolio-events">Events</a><a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
+          <a href="#portfolio-events">Events</a><a href="#portfolio-photos">Photos</a><a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
         </nav>
 
         <section id="portfolio-projects" aria-labelledby="portfolio-projects-heading">
@@ -58,6 +59,16 @@ export default function PortfolioDetails() {
         <section id="portfolio-events" aria-labelledby="portfolio-events-heading">
           <p className="pd-kicker">Learning in the community</p><h2 id="portfolio-events-heading">Events &amp; hackathons</h2>
           <EntryList entries={EVENTS} />
+        </section>
+
+        <section id="portfolio-photos" aria-labelledby="portfolio-photos-heading">
+          <p className="pd-kicker">A few moments</p><h2 id="portfolio-photos-heading">Photos <span>{PHOTOS.length + 1}</span></h2>
+          <ul className="pd-gallery">{[PORTRAIT, ...PHOTOS].map(photo => (
+            <li key={photo.id}><figure>
+              <a href={MEDIA + photo.src} aria-label={`Open photo: ${photo.caption}`}><img src={MEDIA + photo.src} alt={photo.alt} loading="lazy" decoding="async" /></a>
+              <figcaption>{photo.caption}</figcaption>
+            </figure></li>
+          ))}</ul>
         </section>
 
         <section id="portfolio-skills" aria-labelledby="portfolio-skills-heading">

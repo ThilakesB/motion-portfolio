@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { MEDIA, PHOTOS, PORTRAIT } from "@/portfolio-photos"
 
 /* Glyph Fan Motion — a scroll story for Kedhareswer in six scenes.
    1. Intro: a pixel paper plane flies in and lands; a row of pixel icons pops in behind it, and one by one,
@@ -40,16 +41,15 @@ export type GlyphFanMotionTemplateProps = {
 type Tone = "w" | "g"
 type Card = { id: string; src: string; alt: string }
 
-const MEDIA = import.meta.env.BASE_URL + "portfolio-media/"
 const CARDS: Card[] = [
+  PHOTOS[1],
+  PHOTOS[0],
+  PORTRAIT,
+  PHOTOS[2],
+  PHOTOS[4],
   { id: "framecut", src: "framecut.svg", alt: "Framecut, a browser-based video-to-JPG tool" },
-  { id: "wearedevelopers", src: "wearedevelopers.svg", alt: "WeAreDevelopers India conference, Bengaluru" },
-  { id: "portrait", src: "thilakeswaran.webp", alt: "Thilakeswaran B seated outdoors" },
-  { id: "devfest", src: "devfest.svg", alt: "GDG DevFest Salem 2026" },
-  { id: "hackverse", src: "hackverse.svg", alt: "Hackverse 2026 at RCET, Kerala" },
-  { id: "textile-erp", src: "textile-erp.svg", alt: "Textile Inventory ERP" },
+  PHOTOS[3],
   { id: "bank-of-librio", src: "bank-of-librio.svg", alt: "Bank of Librio, a document Q&A app" },
-  { id: "codesapiens", src: "codesapiens.svg", alt: "CodeSapiens student developer community" },
 ]
 
 /* pile (hero): x in card widths from the centre, y as a fraction of the screen (card centre), rotation */
@@ -667,7 +667,7 @@ export default function GlyphFanMotionTemplate({
 
           {CARDS.map((c) => (
             <figure key={c.id} className="gf-card">
-              <img src={MEDIA + c.src} alt={c.alt} width={600} height={800} draggable={false} />
+              <img src={MEDIA + c.src} alt={c.alt} width={600} height={800} draggable={false} style={c.id === "event-group-selfie" || c.id === "wearedevelopers-portrait" ? { objectFit: "contain", background: "#232322" } : undefined} />
             </figure>
           ))}
 
@@ -917,15 +917,4 @@ const CSS =
   ".gf-nhead.gf-on [style]{opacity:1;filter:blur(0);transform:translateY(0);transition-delay:calc(var(--d) * 80ms)}" +
   ".gf-g3{color:#7a7a7a}" +
   ".gf-badges{display:inline-flex !important;vertical-align:.04em}" +
-  ".gf-badges i{display:inline-grid;place-items:center;height:1.9em;min-width:1.9em;padding:0 .5em;border-radius:.95em;font-style:normal;font-size:.42em;font-weight:700;letter-spacing:0;border:.16em solid #000;margin-left:-.35em}" +
-  ".gf-b1{background:#ff5fa8;color:#fff}.gf-b2{background:#fff;color:#2747ff;transform:rotate(-8deg)}.gf-b3{background:#fff;color:#111;transform:rotate(6deg)}" +
-  ".gf-note{position:absolute;z-index:20;left:0;top:0;width:var(--gf-nw,260px);aspect-ratio:1/1.3;padding:calc(var(--gf-nw,260px) * .075);display:flex;flex-direction:column;justify-content:space-between;color:#161616;background:" + PAPER + ",var(--nc);background-size:cover;background-blend-mode:multiply;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);transform-origin:50% 100%;opacity:0;will-change:transform}" +
-  ".gf-note blockquote{font-size:calc(var(--gf-nw,260px) * .062);line-height:1.28;letter-spacing:-.01em;font-weight:500}" +
-  ".gf-note figcaption{display:flex;align-items:center;gap:.6em;font-size:calc(var(--gf-nw,260px) * .045);line-height:1.2}" +
-  ".gf-note figcaption b{display:block;font-weight:600}" +
-  ".gf-note figcaption small{display:block;font-size:.85em;opacity:.65}" +
-  ".gf-av{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#161616;color:#fff;font-weight:700;font-size:.85em}" +
-  /* narrow screens */
-  "@media (max-width:760px){.gf-links{display:none}.gf-nav{height:56px}}" +
-  "@media (hover:hover) and (pointer:fine){.gf-links a:hover{color:var(--color-foreground)}.gf-pill:hover b{transform:translateX(3px)}}" +
-  "@media (prefers-reduced-motion:reduce){.gf-root *{transition:none !important}}"
+  ".gf-badges i{display:inline-grid;place-items:center;height:1.9em;min-width:1.9em;padding:0 .5em;bo

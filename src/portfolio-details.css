@@ -28,3 +28,11 @@
 .pd-list small,.pd-list a{display:block;font-size:.9rem;margin:.15rem 0;color:#424c3e}
 .pd footer{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.7rem;border-top:1px solid #d8dbcb;padding-top:1.25rem}
 @media(max-width:640px){.pd-about,.pd-projects,.pd-columns{grid-template-columns:1fr}.pd-photo{width:min(11rem,60vw)}}
+
+.pd-gallery{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pd-gallery figure{margin:0;overflow:hidden;border:1px solid #d9dbce;border-radius:.85rem;background:#fffefa}
+.pd-gallery a{display:block;background:#222320}
+.pd-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.pd-gallery figcaption{padding:.55rem .75rem;color:#454b40;font-size:.9rem}
+@media(max-width:760px){.pd-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.pd-gallery{grid-template-columns:1fr}}
