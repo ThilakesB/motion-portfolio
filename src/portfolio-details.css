@@ -36,3 +36,31 @@
 .pd-gallery figcaption{padding:.55rem .75rem;color:#454b40;font-size:.9rem}
 @media(max-width:760px){.pd-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.pd-gallery{grid-template-columns:1fr}}
+
+/* Motion for the single-page profile, isolated from the Glyph Fan scenes. */
+.pd { --pd-progress:0; --pd-ink:#1e4030; --pd-mint:#b8eabd; }
+.pd section { scroll-margin-top:6.7rem; }
+.pd-motion-nav { position:sticky; top:0; z-index:2; margin:-.25rem -.4rem 3.1rem; isolation:isolate; background:#f5f7ee; border:1px solid #d7dfd1; border-radius:.8rem; box-shadow:0 4px 18px #203c3012; }
+.pd-motion-nav .pd-jumps { display:flex; flex-wrap:nowrap; overflow-x:auto; margin:0; padding:.55rem; border:0; scrollbar-width:thin; }
+.pd-motion-nav .pd-jumps a { flex:none; white-space:nowrap; padding:.42rem .68rem; font-size:.88rem; color:#2c4c3a; background:none; border-color:transparent; }
+.pd-motion-nav .pd-jumps a:hover { background:#e0eadc; }
+.pd-motion-nav .pd-jumps a[aria-current="location"] { background:var(--pd-ink);color:#f4fff3; }
+.pd-readline { height:3px; margin:0 .75rem .2rem; overflow:hidden; border-radius:3px; background:#dce4d8; }
+.pd-readline span { display:block; height:100%; transform:scaleX(var(--pd-progress));transform-origin:left; background:linear-gradient(90deg,#357052,#8ecf8f); }
+.pd .pd-list { --pd-line:0; position:relative; padding-left:1.22rem; }
+.pd .pd-list:before,.pd .pd-list:after { position:absolute; content:""; left:.25rem; top:.9rem; bottom:.95rem; width:2px; border-radius:2px; background:#d7e1d2; pointer-events:none; }
+.pd .pd-list:after { transform-origin:top; transform:scaleY(var(--pd-line)); background:#57956a; }
+.pd .pd-list>li { position:relative; z-index:1; }
+.pd .pd-list>li:before { position:absolute; content:""; left:-1.2rem; top:1.03rem; width:.6rem;height:.6rem;border-radius:50%; background:#c5e3c2; border:1px solid #4b7c56; }
+.pd .pd-projects>li { background:linear-gradient(155deg,#fcfdf8 40%,#eef5eb); }
+.pd .pd-gallery figure:focus-within,.pd .pd-projects>li:focus-within { outline:2px solid #497955;outline-offset:3px; }
+.pd .pd-gallery a { overflow:hidden; }
+@media(prefers-reduced-motion:no-preference) {
+ .pd-motion-nav .pd-jumps a { transition:background-color .18s ease,color .18s ease; }
+ .pd .pd-projects>li,.pd .pd-gallery figure,.pd .pd-gallery img { transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease; }
+ .pd .pd-gallery figure:focus-within img { transform:scale(1.035); }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .pd .pd-projects>li:hover,.pd .pd-gallery figure:hover { transform:translateY(-4px); border-color:#91ab87; box-shadow:0 8px 24px #203c3014; }
+ .pd .pd-gallery figure:hover img { transform:scale(1.035); }
+}

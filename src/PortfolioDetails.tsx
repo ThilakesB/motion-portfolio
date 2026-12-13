@@ -1,6 +1,8 @@
+import { useRef } from "react"
 import { CREDENTIALS, EDUCATION, EVENTS, EXPERIENCE, PROFILE_LINKS, PROJECTS, RESUME_URL, SKILLS } from "./portfolio-data"
 import type { PortfolioEntry } from "./portfolio-data"
 import { MEDIA, PHOTOS, PORTRAIT } from "./portfolio-photos"
+import { usePortfolioMotion } from "./usePortfolioMotion"
 import "./portfolio-details.css"
 
 function EntryList({ entries }: { entries: PortfolioEntry[] }) {
@@ -15,8 +17,10 @@ function EntryList({ entries }: { entries: PortfolioEntry[] }) {
 }
 
 export default function PortfolioDetails() {
+  const profileRef = useRef<HTMLElement>(null)
+  usePortfolioMotion(profileRef)
   return (
-    <main className="pd" id="portfolio-details">
+    <main className="pd" id="portfolio-details" ref={profileRef}>
       <div className="pd-inner">
         <section className="pd-about" aria-labelledby="portfolio-about-heading">
           <div>
@@ -32,11 +36,14 @@ export default function PortfolioDetails() {
           <figure className="pd-photo"><img src={import.meta.env.BASE_URL + "portfolio-media/thilakeswaran.webp"} alt="Thilakeswaran B" loading="lazy" decoding="async" /></figure>
         </section>
 
-        <nav className="pd-jumps" aria-label="Portfolio sections">
-          <a href="#portfolio-projects">Projects</a><a href="#portfolio-experience">Experience</a>
-          <a href="#portfolio-education">Education</a><a href="#portfolio-skills">Skills</a>
-          <a href="#portfolio-events">Events</a><a href="#portfolio-photos">Photos</a><a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
-        </nav>
+        <div className="pd-motion-nav">
+          <nav className="pd-jumps" aria-label="Portfolio sections">
+            <a href="#portfolio-projects">Projects</a><a href="#portfolio-experience">Experience</a>
+            <a href="#portfolio-education">Education</a><a href="#portfolio-skills">Skills</a>
+            <a href="#portfolio-events">Events</a><a href="#portfolio-photos">Photos</a><a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
+          </nav>
+          <div className="pd-readline" aria-hidden="true"><span /></div>
+        </div>
 
         <section id="portfolio-projects" aria-labelledby="portfolio-projects-heading">
           <p className="pd-kicker">What I’ve built</p>
