@@ -1,4 +1,4 @@
-import { CREDENTIALS, EDUCATION, EXPERIENCE, PROFILE_LINKS, PROJECTS, RESUME_URL, SKILLS } from "./portfolio-data"
+import { CREDENTIALS, EDUCATION, EVENTS, EXPERIENCE, PROFILE_LINKS, PROJECTS, RESUME_URL, SKILLS } from "./portfolio-data"
 import type { PortfolioEntry } from "./portfolio-data"
 import "./portfolio-details.css"
 
@@ -28,13 +28,13 @@ export default function PortfolioDetails() {
               <a href="https://www.linkedin.com/in/thilakeswaran-b-50b431280">LinkedIn</a>
             </div>
           </div>
-          <figure className="pd-photo"><img src="https://thilakesb.github.io/developer-portfolio/image/portfolio-portrait.jpg" alt="Thilakeswaran B" loading="lazy" decoding="async" /></figure>
+          <figure className="pd-photo"><img src={import.meta.env.BASE_URL + "portfolio-media/thilakeswaran.webp"} alt="Thilakeswaran B" loading="lazy" decoding="async" /></figure>
         </section>
 
         <nav className="pd-jumps" aria-label="Portfolio sections">
           <a href="#portfolio-projects">Projects</a><a href="#portfolio-experience">Experience</a>
           <a href="#portfolio-education">Education</a><a href="#portfolio-skills">Skills</a>
-          <a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
+          <a href="#portfolio-events">Events</a><a href="#portfolio-credentials">Credentials</a><a href="#portfolio-links">Profiles</a>
         </nav>
 
         <section id="portfolio-projects" aria-labelledby="portfolio-projects-heading">
@@ -54,6 +54,11 @@ export default function PortfolioDetails() {
           <section id="portfolio-experience" aria-labelledby="portfolio-experience-heading"><p className="pd-kicker">Work &amp; community</p><h2 id="portfolio-experience-heading">Experience</h2><EntryList entries={EXPERIENCE} /></section>
           <section id="portfolio-education" aria-labelledby="portfolio-education-heading"><p className="pd-kicker">Academic background</p><h2 id="portfolio-education-heading">Education</h2><EntryList entries={EDUCATION} /></section>
         </div>
+
+        <section id="portfolio-events" aria-labelledby="portfolio-events-heading">
+          <p className="pd-kicker">Learning in the community</p><h2 id="portfolio-events-heading">Events &amp; hackathons</h2>
+          <EntryList entries={EVENTS} />
+        </section>
 
         <section id="portfolio-skills" aria-labelledby="portfolio-skills-heading">
           <p className="pd-kicker">My toolbox</p><h2 id="portfolio-skills-heading">Skills</h2>

@@ -38,17 +38,18 @@ export type GlyphFanMotionTemplateProps = {
 /* ---------------------------------------------------------------- content */
 
 type Tone = "w" | "g"
-type Card = { id: string; alt: string }
+type Card = { id: string; src: string; alt: string }
 
+const MEDIA = import.meta.env.BASE_URL + "portfolio-media/"
 const CARDS: Card[] = [
-  { id: "stairs", alt: "A white staircase climbing a starfield to a lit doorway" },
-  { id: "moon", alt: "A full moon over black mountains and a small lit tent" },
-  { id: "tree", alt: "A gnarled ink tree against a golden sky" },
-  { id: "fold", alt: "White embossed paper torn into a valley" },
-  { id: "field", alt: "A pink path winding up green hills to a white door" },
-  { id: "window", alt: "A magenta frame floating in pink clouds" },
-  { id: "spiral", alt: "A white spiral staircase against a red wall" },
-  { id: "dusk", alt: "Pastel hills under a lavender sunset" },
+  { id: "framecut", src: "framecut.svg", alt: "Framecut, a browser-based video-to-JPG tool" },
+  { id: "wearedevelopers", src: "wearedevelopers.svg", alt: "WeAreDevelopers India conference, Bengaluru" },
+  { id: "portrait", src: "thilakeswaran.webp", alt: "Thilakeswaran B seated outdoors" },
+  { id: "devfest", src: "devfest.svg", alt: "GDG DevFest Salem 2026" },
+  { id: "hackverse", src: "hackverse.svg", alt: "Hackverse 2026 at RCET, Kerala" },
+  { id: "textile-erp", src: "textile-erp.svg", alt: "Textile Inventory ERP" },
+  { id: "bank-of-librio", src: "bank-of-librio.svg", alt: "Bank of Librio, a document Q&A app" },
+  { id: "codesapiens", src: "codesapiens.svg", alt: "CodeSapiens student developer community" },
 ]
 
 /* pile (hero): x in card widths from the centre, y as a fraction of the screen (card centre), rotation */
@@ -221,14 +222,14 @@ export default function GlyphFanMotionTemplate({
 
   const SENTENCE: Tok[] = React.useMemo(
     () => [
-      { k: "two", a: [["Designing", "g"], ["motion", "w"]], b: [["that guides", "w"], ["people.", "g"]] },
+      { k: "two", a: [["Building", "g"], ["from", "w"]], b: [["Namakkal,", "w"], ["India.", "g"]] },
       { k: "img", src: "icon-arrow.webp", h: 1.15, dy: -0.05 },
       { k: "img", src: "icon-globe.webp", h: 2.3, dy: 0.05 },
       { k: "svg", id: "aster", h: 0.55, dy: 0.85 },
-      { k: "w", s: "Building", t: "g" },
-      { k: "stk", w: 4.4, items: [{ s: "precise", c: ORANGE, x: 0, y: -0.52, r: -5 }, { s: "and playful", c: VIOLET, x: 0.55, y: 0.32, r: 7 }] },
-      { k: "w", s: "web", t: "g" },
-      { k: "w", s: "experiences.", t: "w" },
+      { k: "w", s: "From", t: "g" },
+      { k: "stk", w: 4.4, items: [{ s: "Framecut", c: ORANGE, x: 0, y: -0.52, r: -5 }, { s: "to Librio", c: VIOLET, x: 0.55, y: 0.32, r: 7 }] },
+      { k: "w", s: "and textile", t: "g" },
+      { k: "w", s: "ERP.", t: "w" },
       { k: "img", src: "icon-eyes.webp", h: 1.1 },
       { k: "w", s: name, t: "w" },
       { k: "w", s: "is a", t: "g" },
@@ -666,26 +667,26 @@ export default function GlyphFanMotionTemplate({
 
           {CARDS.map((c) => (
             <figure key={c.id} className="gf-card">
-              <img src={base + "card-" + c.id + ".webp"} alt={c.alt} width={600} height={800} draggable={false} />
+              <img src={MEDIA + c.src} alt={c.alt} width={600} height={800} draggable={false} />
             </figure>
           ))}
 
           <div className="gf-h2wrap">
             <h2 className="gf-h2">
               <span className="gf-l">
-                <span className="gf-g" style={D(0)}>From</span> <span style={D(1)}>idea</span>{" "}
+                <span className="gf-g" style={D(0)}>Building</span> <span style={D(1)}>apps</span>{" "}
                 <span className="gf-chip" style={D(2)} aria-hidden="true">
                   <span className="gf-sky" />
                   <img src={base + "device.webp"} alt="" width={715} height={986} />
                 </span>{" "}
-                <span className="gf-g" style={D(3)}>to</span> <span style={D(4)}>app</span>
+                <span className="gf-g" style={D(3)}>with</span> <span style={D(4)}>AI</span>
               </span>
               <span className="gf-l">
-                <span style={D(5)}>shipped</span> <span className="gf-g" style={D(6)}>through</span> <span style={D(7)}>real code</span>
+                <span style={D(5)}>for</span> <span className="gf-g" style={D(6)}>real</span> <span style={D(7)}>workflows</span>
               </span>
             </h2>
             <p className="gf-sub" style={D(8)}>
-              {name} is a final-year computer science student in Namakkal building full-stack apps, AI tools, and cloud projects.
+              {name} is a final-year CSE student from Namakkal. I built Framecut and Bank of Librio and worked on a textile inventory ERP.
             </p>
             <a className="gf-pill gf-cta" href="#portfolio-projects" style={D(9)}>
               View all work <b aria-hidden="true">→</b>
@@ -703,10 +704,10 @@ export default function GlyphFanMotionTemplate({
           </div>
           <div className="gf-skytext">
             <p className="gf-st1">
-              <span className="gf-g2">Not just</span> <span>mockups</span>
+              <span className="gf-g2">Framecut</span> <span>video to JPG</span>
             </p>
             <p className="gf-st2">
-              <span className="gf-g2">Real</span> <span>apps</span> <span className="gf-g2">that</span> <span>run</span>
+              <span className="gf-g2">Bank of Librio</span> <span>document Q&amp;A</span>
             </p>
           </div>
           <div className="gf-blackout" />

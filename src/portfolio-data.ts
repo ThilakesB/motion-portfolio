@@ -264,3 +264,11 @@ export const PROJECTS = [
 ]
 
 export const SKILLS = [["Languages & web","Python","Java","C++","JavaScript","TypeScript","HTML","CSS","SQL"],["Full-stack & data","React","Next.js","Tailwind CSS","Node.js","Bun","FastAPI","Flask","PostgreSQL","Power BI"],["AI & machine learning","TensorFlow","PyTorch","Keras","Scikit-Learn","OpenCV","Pandas","NumPy","Matplotlib","MLflow","Streamlit","Hugging Face","LangChain","Gemini","Claude","ChatGPT"],["Cloud, security & tooling","Docker","Microsoft Azure","Linux","Git","GitHub","n8n","MCP","Prometheus","Grafana","Visual Studio Code"]]
+
+
+export const EVENTS: PortfolioEntry[] = [
+  { title: "WeAreDevelopers Conference India", detail: "Explored agentic software development and multi-agent workflows in Bengaluru.", timeframe: "25–26 November 2026" },
+  { title: "DevFest Salem", detail: "Completed DevFest BINGO and took part in sessions on Gemini, cloud fundamentals, and securing agent environments.", timeframe: "November 2026 · GDG Salem" },
+  { title: "Hackverse 2026", detail: "Built a productivity tool for judges with a team of three during a 24-hour hackathon.", timeframe: "10–11 October 2026 · RCET, Thrissur", href: "https://github.com/ThilakesB/Mercy", linkText: "View the project" },
+  { title: "CodeSapiens meetup", detail: "Joined student developers for community discussions, volunteering ideas, and the CodeSapiens Growth Challenge.", href: "https://www.linkedin.com/in/thilakeswaran-b-50b431280", linkText: "LinkedIn profile" },
+]

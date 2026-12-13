@@ -5,7 +5,7 @@
 .pd-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,14rem);gap:clamp(1.5rem,6vw,6rem);align-items:center}
 .pd-about p:not(.pd-kicker){max-width:58ch;font-size:clamp(1.04rem,2vw,1.3rem);line-height:1.65}
 .pd-photo{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:1rem;background:#e9eade;isolation:isolate}
-.pd-photo img{width:100%;height:100%;object-fit:cover;object-position:center 41%;transform:translate(9%,25%) rotate(-90deg) scale(1.6)}
+.pd-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
 .pd h2{font-size:clamp(2.15rem,6vw,4.5rem);line-height:1.02;letter-spacing:-.065em;font-weight:670;margin:.3rem 0 1rem}
 .pd h2 span{font-size:.32em;letter-spacing:0;vertical-align:top;border:1px solid #c9cebf;border-radius:2em;padding:.24em .56em;display:inline-block}
 .pd h3{font-size:1.09rem;line-height:1.24;font-weight:700;margin:0 0 .3rem}
