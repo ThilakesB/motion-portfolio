@@ -1,7 +1,8 @@
 "use client"
+import { CREDENTIALS } from "@/portfolio-data"
 
 import * as React from "react"
-import { MEDIA, PHOTOS, PORTRAIT } from "@/portfolio-photos"
+import { MEDIA } from "@/portfolio-photos"
 
 /* Glyph Fan Motion — a scroll story for Kedhareswer in six scenes.
    1. Intro: a pixel paper plane flies in and lands; a row of pixel icons pops in behind it, and one by one,
@@ -39,17 +40,17 @@ export type GlyphFanMotionTemplateProps = {
 /* ---------------------------------------------------------------- content */
 
 type Tone = "w" | "g"
-type Card = { id: string; src: string; alt: string }
+type Card = { id: number; alt: string; focus: string; zoom?: number; wide?: boolean }
 
 const CARDS: Card[] = [
-  PHOTOS[1],
-  PHOTOS[0],
-  PORTRAIT,
-  PHOTOS[2],
-  PHOTOS[4],
-  { id: "framecut", src: "framecut.svg", alt: "Framecut, a browser-based video-to-JPG tool" },
-  PHOTOS[3],
-  { id: "bank-of-librio", src: "bank-of-librio.svg", alt: "Bank of Librio, a document Q&A app" },
+  { id: 60515, alt: "Thilakeswaran outside a palace at dusk", focus: "78%" },
+  { id: 60513, alt: "Thilakeswaran seated beside a tall window", focus: "64%" },
+  { id: 60514, alt: "Black and white portrait of Thilakeswaran against a lime circle", focus: "50%" },
+  { id: 60512, alt: "Thilakeswaran in a blue shirt and lanyard", focus: "9%" },
+  { id: 60518, alt: "Seaside collage with waves and a portrait", focus: "50%" },
+  { id: 60516, alt: "Thilakeswaran adjusting his watch", focus: "43%" },
+  { id: 60511, alt: "Thilakeswaran seated by a stone wall", focus: "50%", zoom: 2.03 },
+  { id: 60519, alt: "Outdoor selfie with two friends", focus: "50%", wide: true },
 ]
 
 /* pile (hero): x in card widths from the centre, y as a fraction of the screen (card centre), rotation */
@@ -99,9 +100,9 @@ type Tok =
 const PINK = "#f4a3ef", PEACH = "#f8d08f", SKY = "#a6cdf8", ORANGE = "#f7ad6e", VIOLET = "#e49cf4"
 /* stickers around "Designing motion / that guides people.", in the line's em */
 const TWO_STK = [
-  { s: "Motion with intent", c: PINK, x: 0.05, y: -0.66, r: 4 },
-  { s: "Every frame counts", c: PEACH, x: 3.9, y: -0.78, r: -9 },
-  { s: "Built to install", c: SKY, x: 0.35, y: 2.15, r: 5 },
+  { s: "Video input", c: PINK, x: 0.05, y: -0.66, r: 4 },
+  { s: "Frame selection", c: PEACH, x: 3.9, y: -0.78, r: -9 },
+  { s: "JPG or ZIP", c: SKY, x: 0.35, y: 2.15, r: 5 },
 ]
 
 /* ---------------------------------------------------------------- helpers */
@@ -167,21 +168,21 @@ function PixelMark({ h }: { h: number }) {
 
 // #region schedule
 /* When each headline slot pops in as an icon and when it turns into its letter (ms after load).
-   The first 8 icons pop in a quick run; later ones pop a little before their turn. Letters turn
+   Icons pop in a quick run ahead of their letters. Letters turn
    strictly left to right, one at a time; a space opens with the letter before it. */
-const SCHEDULE = { pop0: 1300, popStep: 85, morph0: 2600, morphStep: 370, lead: 8 }
+const SCHEDULE = { pop0: 300, popStep: 18, morph0: 490, morphStep: 32 }
 function schedule(chars: string[]) {
   const S = SCHEDULE
   const nonSpace = chars.map((c, i) => (c === " " ? -1 : i)).filter((i) => i >= 0)
   const popAt: number[] = [], morphAt: number[] = []
   nonSpace.forEach((ci, k) => {
     morphAt[ci] = S.morph0 + k * S.morphStep
-    popAt[ci] = k < S.lead ? S.pop0 + k * S.popStep : morphAt[ci] - S.lead * S.morphStep + 400
+    popAt[ci] = S.pop0 + k * S.popStep
   })
   chars.forEach((c, i) => {
     if (c === " ") {
       const prev = nonSpace.filter((j) => j < i).pop()
-      popAt[i] = prev !== undefined ? morphAt[prev] + 60 : 0
+      popAt[i] = prev !== undefined ? morphAt[prev] + S.morphStep / 2 : 0
       morphAt[i] = popAt[i]
     }
   })
@@ -222,51 +223,45 @@ export default function GlyphFanMotionTemplate({
 
   const SENTENCE: Tok[] = React.useMemo(
     () => [
-      { k: "two", a: [["Building", "g"], ["from", "w"]], b: [["Namakkal,", "w"], ["India.", "g"]] },
+      { k: "two", a: [["How", "g"], ["I", "w"]], b: [["built", "w"], ["Framecut", "g"]] },
       { k: "img", src: "icon-arrow.webp", h: 1.15, dy: -0.05 },
       { k: "img", src: "icon-globe.webp", h: 2.3, dy: 0.05 },
       { k: "svg", id: "aster", h: 0.55, dy: 0.85 },
-      { k: "w", s: "From", t: "g" },
-      { k: "stk", w: 4.4, items: [{ s: "Framecut", c: ORANGE, x: 0, y: -0.52, r: -5 }, { s: "to Librio", c: VIOLET, x: 0.55, y: 0.32, r: 7 }] },
-      { k: "w", s: "and textile", t: "g" },
-      { k: "w", s: "ERP.", t: "w" },
+      { k: "w", s: "I wanted to save", t: "g" },
+      { k: "w", s: "frames from a video", t: "w" },
+      { k: "w", s: "without", t: "g" },
+      { k: "stk", w: 3.1, items: [{ s: "uploading", c: ORANGE, x: 0, y: -0.52, r: -5 }, { s: "the file.", c: VIOLET, x: 0.55, y: 0.32, r: 7 }] },
       { k: "img", src: "icon-eyes.webp", h: 1.1 },
-      { k: "w", s: name, t: "w" },
-      { k: "w", s: "is a", t: "g" },
-      { k: "stk", w: 4.0, items: [{ s: "hands-on", c: PINK, x: 0.1, y: 0.05, r: -8 }] },
+      { k: "w", s: "So I used", t: "g" },
+      { k: "stk", w: 2.7, items: [{ s: "JavaScript", c: PINK, x: 0.1, y: 0.05, r: -8 }] },
+      { k: "w", s: "and", t: "g" },
+      { k: "stk", w: 2.2, items: [{ s: "Canvas", c: SKY, x: 0, y: -0.25, r: 6 }] },
       { k: "img", src: "icon-blobs.webp", h: 0.95 },
-      { k: "stk", w: 2.9, items: [{ s: "full-stack", c: SKY, x: 0, y: -0.55, r: 6 }] },
-      { k: "w", s: "developer", t: "w" },
-      { k: "w", s: "who builds", t: "g" },
-      { k: "w", s: "tools", t: "w" },
+      { k: "w", s: "to capture each frame", t: "w" },
+      { k: "w", s: "in the browser.", t: "g" },
       { k: "img", src: "icon-smiley.webp", h: 0.62, dy: 0.08 },
-      { k: "w", s: "for the web", t: "w" },
+      { k: "w", s: "You choose", t: "g" },
       { k: "float", src: "icon-pill.webp", h: 0.9, x: -1.5, y: 1.15 },
-      { k: "w", s: "that put", t: "g" },
-      { k: "w", s: "AI,", t: "w" },
-      { k: "w", s: "cloud services,", t: "w" },
-      { k: "w", s: "and", t: "g" },
+      { k: "w", s: "how many frames", t: "w" },
+      { k: "w", s: "to keep,", t: "g" },
       { k: "img", src: "icon-head.webp", h: 1.25 },
-      { k: "w", s: "automation", t: "w" },
+      { k: "w", s: "then download", t: "g" },
       { k: "float", src: "icon-spark.webp", h: 0.85, x: 0.3, y: -1.35 },
-      { k: "w", s: "to work", t: "g" },
-      { k: "w", s: "through", t: "g" },
-      { k: "w", s: "code,", t: "w" },
+      { k: "w", s: "a single JPG", t: "w" },
       { k: "float", src: "icon-ring.webp", h: 0.7, x: -0.6, y: 1.2 },
-      { k: "w", s: "design,", t: "w" },
-      { k: "w", s: "and", t: "g" },
+      { k: "w", s: "or the whole set", t: "g" },
       { k: "svg", id: "pixel", h: 0.62, dy: 0.05 },
-      { k: "w", s: "motion.", t: "w" },
+      { k: "w", s: "as a ZIP.", t: "w" },
     ],
-    [name]
+    []
   )
 
   const NOTES = [
-    { c: "#f6e37a", q: "Split a video into JPG frames and download them in a ZIP. The video never leaves your device.", label: "Framecut", role: "Browser tool", mark: "F", href: "https://thilakesb.github.io/framecut/" },
-    { c: "#8fc3f2", q: "A retrieval-augmented assistant for asking questions about a collection of documents.", label: "Bank of Librio", role: "FastAPI · Gemini", mark: "B", href: "https://github.com/ThilakesB/Bank-of-Librio" },
-    { c: "#f29ad8", q: "Built inventory, purchasing, and warehouse workflows for a textile export ERP.", label: "Textile ERP", role: "React · FastAPI · PostgreSQL", mark: "E", href: "https://thilakesb.github.io/developer-portfolio/projects/" },
-    { c: "#9de57c", q: "B.E. in Computer Science and Engineering at Gnanamani College of Technology, Namakkal. Expected graduation: 2027.", label: "Education", role: "Computer Science", mark: "G", href: "https://thilakesb.github.io/developer-portfolio/" },
-    { c: "#f5a861", q: "Microsoft Certified: SQL AI Developer Associate, and GitHub Foundations certified.", label: "Credentials", role: "Microsoft · GitHub", mark: "C", href: "https://thilakesb.github.io/developer-portfolio/" },
+    { c: "#f6e37a", q: "Turn a video into JPGs without uploading it. Choose a frame count or set the number of frames per second.", label: "Framecut", role: "JavaScript · Canvas", mark: "F", href: "https://thilakesb.github.io/framecut/" },
+    { c: "#8fc3f2", q: "Ask a question about a banking document. The assistant answers and shows the passages it used.", label: "Bank of Librio", role: "FastAPI · ChromaDB · Gemini", mark: "B", href: "https://github.com/ThilakesB/Bank-of-Librio" },
+    { c: "#f29ad8", q: "Track a textile order from purchase request to warehouse delivery. See what came in, what went out and what’s in stock.", label: "Textile Inventory ERP", role: "React · FastAPI · PostgreSQL", mark: "E", href: "https://thilakesb.github.io/developer-portfolio/projects/textile-erp/" },
+    { c: "#9de57c", q: "I’m studying for a B.E. in Computer Science and Engineering at Gnanamani College of Technology in Namakkal.", label: "Education", role: "Expected graduation · 2027", mark: "G" },
+    { c: "#f5a861", q: "Microsoft Certified: SQL AI Developer Associate", label: "Certifications", role: "Microsoft · GitHub", mark: "C" },
   ]
 
   React.useEffect(() => {
@@ -436,8 +431,8 @@ export default function GlyphFanMotionTemplate({
           setSlot(i, c === " " ? (s >= 1 ? 2 : 0) : s, i === 0 && s === 1 && t < POP0 + 200)
         })
       }
-      // plane: 300 → 1300 ms along a looping curve, landing exactly where slot 0's icon appears
-      const pt = (t - 300) / 1000
+      // plane: 0 → first icon along a looping curve, landing exactly where slot 0's icon appears
+      const pt = t / POP0
       if (intro && pt > 0 && pt < 1) {
         const fs = parseFloat(getComputedStyle(h1).fontSize)
         const sr0 = stageA.getBoundingClientRect(), s0 = slots[0].getBoundingClientRect()
@@ -628,14 +623,19 @@ export default function GlyphFanMotionTemplate({
               <i />
             </a>
             <div className="gf-links">
-              {["Home", "Work", "Process", "Skills", "About", "Contact"].map((l, i) => (
-                <a key={l} data-n={i + 1} href={l === "Contact" ? contact : l === "Home" ? "#gf-top" : l === "Work" ? "#portfolio-projects" : l === "Skills" ? "#portfolio-skills" : l === "About" ? "#portfolio-details" : "#gf-work"} className={i === 0 ? "gf-cur" : ""}>
-                  {l}
+              {[
+                ["Home", "#gf-top"],
+                ["Process", "#gf-work"],
+                ["Projects", "#gf-projects"],
+                ["GitHub", "https://github.com/ThilakesB"],
+              ].map(([label, href], i) => (
+                <a key={label} data-n={i + 1} href={href} className={i === 0 ? "gf-cur" : ""}>
+                  {label}
                 </a>
               ))}
             </div>
             <a className="gf-pill" data-n="7" href={contact}>
-              Say hello <b aria-hidden="true">→</b>
+              LinkedIn <b aria-hidden="true">→</b>
             </a>
           </nav>
 
@@ -667,29 +667,34 @@ export default function GlyphFanMotionTemplate({
 
           {CARDS.map((c) => (
             <figure key={c.id} className="gf-card">
-              <img src={MEDIA + c.src} alt={c.alt} width={600} height={800} draggable={false} style={c.id === "event-group-selfie" || c.id === "wearedevelopers-portrait" ? { objectFit: "contain", background: "#232322" } : undefined} />
+              {c.wide && (
+                <span className="gf-backdrop" aria-hidden="true" style={{ backgroundImage: "url(" + MEDIA + "front/" + c.id + ".jpg)" }} />
+              )}
+              <img src={MEDIA + "front/" + c.id + ".jpg"} alt={c.alt} draggable={false}
+                style={{ objectPosition: "50% " + c.focus, transform: "scale(" + (c.zoom ?? 1.035) + ")",
+                  clipPath: c.wide ? "inset(29% 0)" : undefined }} />
             </figure>
           ))}
 
           <div className="gf-h2wrap">
             <h2 className="gf-h2">
               <span className="gf-l">
-                <span className="gf-g" style={D(0)}>Building</span> <span style={D(1)}>apps</span>{" "}
+                <span className="gf-g" style={D(0)}>I</span> <span style={D(1)}>build</span>{" "}
                 <span className="gf-chip" style={D(2)} aria-hidden="true">
                   <span className="gf-sky" />
                   <img src={base + "device.webp"} alt="" width={715} height={986} />
                 </span>{" "}
-                <span className="gf-g" style={D(3)}>with</span> <span style={D(4)}>AI</span>
+                <span className="gf-g" style={D(3)}>web</span> <span style={D(4)}>apps</span>
               </span>
               <span className="gf-l">
-                <span style={D(5)}>for</span> <span className="gf-g" style={D(6)}>real</span> <span style={D(7)}>workflows</span>
+                <span style={D(5)}>and</span> <span className="gf-g" style={D(6)}>AI</span> <span style={D(7)}>tools</span>
               </span>
             </h2>
             <p className="gf-sub" style={D(8)}>
-              {name} is a final-year CSE student from Namakkal. I built Framecut and Bank of Librio and worked on a textile inventory ERP.
+              I’m a final-year computer science student in Namakkal, India. My projects help people extract video frames, search banking documents and track inventory.
             </p>
-            <a className="gf-pill gf-cta" href="#portfolio-projects" style={D(9)}>
-              View all work <b aria-hidden="true">→</b>
+            <a className="gf-pill gf-cta" href="#gf-projects" style={D(9)}>
+              View projects <b aria-hidden="true">→</b>
             </a>
           </div>
 
@@ -704,7 +709,7 @@ export default function GlyphFanMotionTemplate({
           </div>
           <div className="gf-skytext">
             <p className="gf-st1">
-              <span className="gf-g2">Framecut</span> <span>video to JPG</span>
+              <span className="gf-g2">Framecut</span> <span>video frames</span>
             </p>
             <p className="gf-st2">
               <span className="gf-g2">Bank of Librio</span> <span>document Q&amp;A</span>
@@ -779,29 +784,38 @@ export default function GlyphFanMotionTemplate({
 
       {/* ---------------- scene 6: the notes */}
       <section className="gf-trackC" id="gf-notes">
+        <span id="gf-projects" aria-hidden="true" style={{ position: "absolute", top: "calc(var(--gf-h) * 1.2)" }} />
         <div className="gf-stageC">
           <span className="gf-ring gf-ringC" style={{ ["--i" as string]: 1 } as React.CSSProperties} />
           <h2 className="gf-nhead">
             <span className="gf-l">
-              <span style={D(0)}>The work</span>{" "}
+              <span style={D(0)}>Selected</span>{" "}
               <span className="gf-badges" style={D(1)} aria-hidden="true">
                 <i className="gf-b1">✦</i>
-                <i className="gf-b2">UI</i>
-                <i className="gf-b3">TSX</i>
+                <i className="gf-b2">Web</i>
+                <i className="gf-b3">AI</i>
               </span>{" "}
-              <span className="gf-g3" style={D(2)}>speaks.</span>
+              <span className="gf-g3" style={D(2)}>projects</span>
             </span>
             <span className="gf-l">
-              <span className="gf-g3" style={D(3)}>Projects</span> <span style={D(4)}>and more.</span>
+              <span className="gf-g3" style={D(3)}>Education</span> <span style={D(4)}>&amp; certifications</span>
             </span>
           </h2>
           {NOTES.map((n, i) => (
             <figure key={i} className="gf-note" style={{ ["--nc" as string]: n.c } as React.CSSProperties}>
-              <blockquote>{n.q}</blockquote>
+              <div className="gf-summary">
+                {n.mark === "C" ? (
+                  <>
+                    <a href={CREDENTIALS.find(c => c.title === n.q)?.href}>{n.q}</a>
+                    <br /><br />
+                    <a href={CREDENTIALS.find(c => c.title === "GitHub Foundations")?.href}>GitHub Foundations</a>
+                  </>
+                ) : n.q}
+              </div>
               <figcaption>
                 <span className="gf-av" aria-hidden="true">{n.mark}</span>
                 <span>
-                  <b><a href={n.href}>{n.label}</a></b>
+                  <b>{n.href ? <a href={n.href}>{n.label}</a> : n.label}</b>
                   <small>{n.role}</small>
                 </span>
               </figcaption>
@@ -842,17 +856,18 @@ const CSS =
   ".gf-h1row{display:inline-block;margin-top:-.55em}" +
   ".gf-h1meas{position:absolute;left:0;top:0;visibility:hidden;white-space:pre}" +
   ".gf-h1meas span{display:inline-block}" +
-  ".gf-slot{position:relative;display:inline-block;text-align:left;height:1.1em;vertical-align:top;transition:width .42s cubic-bezier(.25,.9,.25,1)}" +
+  ".gf-slot{position:relative;display:inline-block;text-align:left;height:1.1em;vertical-align:top;transition:width .18s cubic-bezier(.25,.9,.25,1)}" +
   ".gf-slot.gf-now,.gf-slot.gf-now *{transition:none !important}" +
-  ".gf-ic{position:absolute;left:50%;top:50%;width:.78em;height:.78em;transform:translate(-50%,-46%) scale(0) rotate(-25deg);opacity:0;transition:transform .34s cubic-bezier(.34,1.56,.64,1),opacity .16s}" +
+  ".gf-ic{position:absolute;left:50%;top:50%;width:.78em;height:.78em;transform:translate(-50%,-46%) scale(0) rotate(-25deg);opacity:0;transition:transform .16s cubic-bezier(.34,1.56,.64,1),opacity .09s}" +
   ".gf-ic svg{width:100%;height:100%;display:block}" +
   ".gf-slot[data-s='1'] .gf-ic{transform:translate(-50%,-46%) scale(1) rotate(0deg);opacity:1}" +
-  ".gf-slot[data-s='2'] .gf-ic{transform:translate(-50%,-46%) scale(.15) rotate(35deg);opacity:0;transition:transform .26s ease-in,opacity .2s ease-in}" +
-  ".gf-ch{display:inline-block;opacity:0;transform:translateY(.12em) scaleY(.4) rotate(10deg);transform-origin:50% 80%;transition:opacity .22s ease .08s,transform .4s cubic-bezier(.34,1.56,.64,1) .08s}" +
+  ".gf-slot[data-s='2'] .gf-ic{transform:translate(-50%,-46%) scale(.15) rotate(35deg);opacity:0;transition:transform .11s ease-in,opacity .09s ease-in}" +
+  ".gf-ch{display:inline-block;opacity:0;transform:translateY(.12em) scaleY(.4) rotate(10deg);transform-origin:50% 80%;transition:opacity .1s ease .02s,transform .18s cubic-bezier(.34,1.56,.64,1) .02s}" +
   ".gf-slot[data-s='2'] .gf-ch{opacity:1;transform:translateY(0) scaleY(1) rotate(0deg)}" +
   ".gf-plane{position:absolute;z-index:21;left:0;top:0;opacity:0;pointer-events:none;color:var(--color-foreground)}" +
   ".gf-plane svg{width:100%;height:100%;display:block}" +
   ".gf-card{position:absolute;z-index:10;left:0;top:0;width:var(--gf-cw,240px);aspect-ratio:3/4;border-radius:calc(var(--gf-cw,240px) * .06);overflow:hidden;background:#ddd;box-shadow:0 1px 1px rgba(0,0,0,.08),0 18px 36px -14px rgba(0,0,0,.35);will-change:transform;backface-visibility:hidden}" +
+  ".gf-card .gf-backdrop{background:center / cover no-repeat;position:absolute;inset:0;transform:scale(2.8);filter:blur(10px) brightness(.7)}" +
   ".gf-card img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}" +
   ".gf-h2wrap{position:absolute;z-index:30;left:50%;top:calc(var(--gf-h) * .47);transform:translate(-50%,-50%);width:min(92%,900px);text-align:center;pointer-events:none}" +
   ".gf-h2wrap a{pointer-events:auto}" +
@@ -920,7 +935,7 @@ const CSS =
   ".gf-badges i{display:inline-grid;place-items:center;height:1.9em;min-width:1.9em;padding:0 .5em;border-radius:.95em;font-style:normal;font-size:.42em;font-weight:700;letter-spacing:0;border:.16em solid #000;margin-left:-.35em}" +
   ".gf-b1{background:#ff5fa8;color:#fff}.gf-b2{background:#fff;color:#2747ff;transform:rotate(-8deg)}.gf-b3{background:#fff;color:#111;transform:rotate(6deg)}" +
   ".gf-note{position:absolute;z-index:20;left:0;top:0;width:var(--gf-nw,260px);aspect-ratio:1/1.3;padding:calc(var(--gf-nw,260px) * .075);display:flex;flex-direction:column;justify-content:space-between;color:#161616;background:" + PAPER + ",var(--nc);background-size:cover;background-blend-mode:multiply;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);transform-origin:50% 100%;opacity:0;will-change:transform}" +
-  ".gf-note blockquote{font-size:calc(var(--gf-nw,260px) * .062);line-height:1.28;letter-spacing:-.01em;font-weight:500}" +
+  ".gf-note .gf-summary a{text-decoration:underline;text-underline-offset:.15em}.gf-note .gf-summary{font-size:calc(var(--gf-nw,260px) * .062);line-height:1.28;letter-spacing:-.01em;font-weight:500}" +
   ".gf-note figcaption{display:flex;align-items:center;gap:.6em;font-size:calc(var(--gf-nw,260px) * .045);line-height:1.2}" +
   ".gf-note figcaption b{display:block;font-weight:600}" +
   ".gf-note figcaption small{display:block;font-size:.85em;opacity:.65}" +
