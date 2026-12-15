@@ -46,29 +46,28 @@ const CARDS: Card[] = [
   { id: 60515, alt: "Thilakeswaran outside a palace at dusk", focus: "78%" },
   { id: 60513, alt: "Thilakeswaran seated beside a tall window", focus: "64%" },
   { id: 60514, alt: "Black and white portrait of Thilakeswaran against a lime circle", focus: "50%" },
-  { id: 60512, alt: "Thilakeswaran in a blue shirt and lanyard", focus: "9%" },
+  { id: 60519, alt: "Outdoor selfie with two friends", focus: "50%", wide: true },
   { id: 60518, alt: "Seaside collage with waves and a portrait", focus: "50%" },
   { id: 60516, alt: "Thilakeswaran adjusting his watch", focus: "43%" },
   { id: 60511, alt: "Thilakeswaran seated by a stone wall", focus: "50%", zoom: 2.03 },
-  { id: 60519, alt: "Outdoor selfie with two friends", focus: "50%", wide: true },
 ]
 
 /* pile (hero): x in card widths from the centre, y as a fraction of the screen (card centre), rotation */
 const PILE = [
   [-1.62, 0.99, -22], [-0.82, 0.93, -12], [0.0, 0.885, 6], [0.62, 0.955, 9],
-  [1.3, 0.925, 18], [1.06, 1.0, 24], [0.3, 1.75, 0], [-0.3, 1.75, 0],
+  [1.3, 0.925, 18], [1.06, 1.0, 24], [0.3, 1.75, 0],
 ]
 /* scatter: x, y as fractions of the screen, rotation. Wide screens, then narrow. */
 const SCATTER_WIDE = [
   [0.095, 0.585, -16], [0.29, 0.86, 13], [0.79, 0.25, -14], [0.69, 0.92, -9],
-  [1.22, 0.85, 20], [0.2, 0.235, 12], [0.9, 0.58, 15], [-0.24, 0.9, -10],
+  [1.22, 0.85, 20], [0.2, 0.235, 12], [0.9, 0.58, 15],
 ]
 const SCATTER_NARROW = [
   [0.17, 0.235, -12], [0.2, 0.83, 10], [0.83, 0.235, 12], [0.55, 1.0, 6],
-  [1.4, 0.85, 20], [-0.4, 0.5, 12], [0.82, 0.84, -12], [-0.4, 0.9, -10],
+  [1.4, 0.85, 20], [-0.4, 0.5, 12], [0.82, 0.84, -12],
 ]
 /* fan slot each card takes when the fan forms (0 = centre) */
-const FAN_SLOT = [1, -1, -2, 3, -3, 2, 0, 4]
+const FAN_SLOT = [1, -1, -2, 3, -3, 2, 0]
 
 type Px = "." | "k" | "b" | "w"
 const PIX: Record<string, string[]> = {
@@ -189,9 +188,11 @@ function schedule(chars: string[]) {
   return { popAt, morphAt, introEnd: Math.max(0, ...morphAt) + 500 }
 }
 /* A card's place on the fan: its starting slot minus how far the fan has turned, wrapped into
-   [-4, 4) so a card leaving one end re-enters at the other, off-screen. */
+   a range centered on zero so a card leaving one end re-enters at the other, off-screen. */
 function fanSlot(start: number, off: number) {
-  return ((((start - off + 4) % 8) + 8) % 8) - 4
+  const count = CARDS.length
+  const slot = start - off
+  return slot - count * Math.floor(slot / count + 0.5)
 }
 // #endregion
 
