@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thilakesb.github.io/motion-portfolio/sitemap.xml
